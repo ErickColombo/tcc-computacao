@@ -1,0 +1,101 @@
+import os
+import csv
+import json
+import shutil
+
+with open("config/config.json", "r", encoding="utf-8") as f:
+    config = json.load(f)
+
+
+slide_id = config["slide_id"]
+classificacao = config["classificacao"]
+nivel_zoom = config["nivel_zoom"]
+pasta_principal = config["pasta_principal"]
+
+nome_pasta_base = f"{slide_id}_{classificacao}"
+
+diretorio_info = os.path.join("dataset_info", str(slide_id))
+CSV_LABELS = os.path.join(
+    diretorio_info, 
+    f"{slide_id}_labels_tiles.csv"
+)
+
+PASTA_TILES = os.path.join(
+    pasta_principal,
+    nome_pasta_base,
+    f"level_{nivel_zoom}"
+)
+
+PASTA_SAIDA = os.path.join(
+    "dataset_preparado",
+    nome_pasta_base
+)
+
+os.makedirs(
+    os.path.join(PASTA_SAIDA, "NORMAL"),
+    exist_ok=True
+)
+
+os.makedirs(
+    os.path.join(PASTA_SAIDA, "BORDA"),
+    exist_ok=True
+)
+
+os.makedirs(
+    os.path.join(PASTA_SAIDA, "TUMOR"),
+    exist_ok=True
+)
+
+# PROCESSA CSV
+copiados = 0
+nao_encontrados = 0
+
+with open(
+    CSV_LABELS,
+    "r",
+    encoding="utf-8"
+) as f:
+
+    reader = csv.DictReader(f)
+
+    for row in reader:
+
+        arquivo = row["arquivo"]
+        classe = row["classe"]
+
+        origem = os.path.join(
+            PASTA_TILES,
+            arquivo
+        )
+
+        destino = os.path.join(
+            PASTA_SAIDA,
+            classe,
+            arquivo
+        )
+
+        if os.path.exists(origem):
+
+            shutil.copy2(
+                origem,
+                destino
+            )
+
+            copiados += 1
+
+        else:
+
+            print(
+                f"Arquivo não encontrado: "
+                f"{arquivo}"
+            )
+
+            nao_encontrados += 1
+
+print()
+print("Processamento concluído.")
+print(f"Paciente: {slide_id}")
+print(f"Classificação: {classificacao}")
+print(f"Copiados: {copiados}")
+print(f"Não encontrados: {nao_encontrados}")
+print(f"Destino: {PASTA_SAIDA}")

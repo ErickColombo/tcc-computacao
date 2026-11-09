@@ -1,0 +1,3 @@
+O conjunto de dados disponibilizado neste repositório é apenas uma amostra parcial da base original. Devido ao alto volume de dados,que inviabiliza a hospedagem completa no Git, e às restrições de direitos de propriedade da base de dados original, o dataset integral não está disponível publicamente.
+
+Pesquisadores e interessados em obter acesso à base de dados completa para fins acadêmicos ou de estudo devem enviar uma solicitação para o e-mail: erickcolombo@unesc.net.
