@@ -9,7 +9,7 @@ Repositório contendo o *pipeline* computacional desenvolvido para o Trabalho de
 
 ## Sobre o Projeto
 
-Este estudo avalia comparativamente o impacto de diferentes representações cromáticas (**RGB**, **Escala de Cinza** e canais isolados **R**, **G** e **B**) na classificação binária de imagens histopatológicas mamárias coradas por H&E, utilizando as arquiteturas **ResNet50**, **EfficientNetV2-M** e **ConvNeXtV2-Base**, com validação diagnóstica ao nível de *patch* e de lâmina/paciente (*Soft Voting*).
+Este estudo avalia comparativamente o impacto de diferentes representações cromáticas (**RGB**, **Escala de Cinza** e canais isolados **R**, **G** e **B**) na classificação binária de imagens histopatológicas mamárias coradas por H&E, utilizando as arquiteturas **ResNet50**, **EfficientNetV2-M** e **ConvNeXtV2-Base**, com validação diagnóstica ao nível de *patch*.
 
 ---
 
