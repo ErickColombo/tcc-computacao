@@ -44,7 +44,7 @@ O notebook está dividido em **4 células principais** que devem ser executadas 
   * O histórico de perda por época (`historico_epocas.csv`) e logs detalhados (`log_treinamento.txt`);
   * A tabela consolidada (`tabela_resumo_patch.csv`) e o arquivo `relatorio_metricas.txt` contendo as métricas (Acurácia, Sensibilidade, Especificidade, Precisão, *F1-Score*, AUC-ROC, VP, VN, FP e FN) e as **linhas já formatadas para tabelas LaTeX**.
 
-### Bloco 4 (Célula 4) — Treinamento e Avaliação ao Nível de *Patch* e Paciente/Lâmina (Experimento 3)
+### Bloco 4 (Célula 4) — Treinamento e Avaliação ao Nível de *Patch* e Paciente/Lâmina (Experimento 3[EXP. REMOVIDO DA VERSÃO FINAL DO ARTIGO, SUGESTÃO DE APROFUNDAR EM UM ARTIGO A PARTE COM DEMAIS EXPERIMENTOS CORRELACIONADOS])
 * Bloco independente dedicado à validação clínica consolidada por lâmina/paciente (**Experimento 3**).
 * Basta definir em seu dicionário `CONFIG` o melhor modelo monocromático selecionado no Experimento 2 (`"modelo_escolhido": "convnext_v2"` e `"modo_imagem": "canal_g"`) e apontar para o CSV extraído (`patches_master_atualizado.csv`).
 * Realiza o treinamento e avalia o conjunto de teste tanto ao **nível de *patch*** ($n = 4.414$) quanto ao **nível de lâmina/paciente** ($n = 25$) via **Votação Suave (*Soft Voting*)** e *Hard Voting*.
